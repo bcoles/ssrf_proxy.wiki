@@ -1,7 +1,4 @@
-# Installation
-
-
-## Ubuntu
+### Ubuntu
 
 ```sh
 sudo apt-get install ruby rake rubygems git
@@ -11,7 +8,7 @@ rake install
 ```
 
 
-## Red Hat / Fedora
+### Red Hat / Fedora
 
 ```sh
 sudo yum install ruby rake rubygems git
@@ -20,6 +17,6 @@ git clone https://github.com/bcoles/ssrf_proxy.git
 rake install
 ```
 
-## Windows
+### Windows
 
 Unsupported
