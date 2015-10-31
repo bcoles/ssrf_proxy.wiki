@@ -1,6 +1,6 @@
 * [[Home|Home]]
 * [[Installation|Installation]]
-* [[Usage|Usage]]
+* [[Configuration|Configuration]]
 * [[Example Usage|Example Usage]]
 * [[Resources|Resources]]
 * [[FAQ|FAQ]]
