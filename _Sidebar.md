@@ -3,3 +3,4 @@
 * [[Usage|Usage]]
 * [[Example Usage|Example Usage]]
 * [[Resources|Resources]]
+* [[FAQ|FAQ]]
