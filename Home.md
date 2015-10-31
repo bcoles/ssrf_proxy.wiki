@@ -43,7 +43,8 @@ Ruby Gems:
 
 ## Installation
 
-```
+```sh
+$ bundle install
 $ rake install
 ```
 
