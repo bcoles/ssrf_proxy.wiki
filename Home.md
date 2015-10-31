@@ -108,7 +108,7 @@ Options:
   Client request modification:
        --forward-cookies  Forward client HTTP cookies through proxy to
                           SSRF server.
-       --post-to-uri      Convert POST parameters to GET parameters.
+       --body-to-uri      Convert POST parameters to GET parameters.
        --auth-to-uri      Move HTTP basic authentication credentials
                           to URI. (Example: http://[user:pass]@host/)
 
@@ -136,7 +136,7 @@ First, create a new `SSRFProxy::HTTP` object:
     'guess_mime'     => false,
     'guess_status'   => false,
     'forward_cookies'=> false,
-    'post_to_uri'    => false,
+    'body_to_uri'    => false,
     'auth_to_uri'    => false,
     'cookie'         => "",
     'timeout'        => 10,
