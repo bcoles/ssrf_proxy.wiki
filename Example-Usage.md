@@ -36,7 +36,7 @@ Most importantly, the relevant response can be extracted by specifying a regex t
 ssrf-proxy -u "http://bwapp.local/bWAPP/rlfi.php?ip=&language=xxURLxx" --cookie "PHPSESSID=<valid cookie>; security_level=0" --rules urlencode --match "</form>\s*<br />\s*(.+)\s*</div>\s*<div id=\"side\">"
 ```
 
-The `--strip=HEADERS` option removes the specified HTTP headers from the response. This can be useful to remove headers which hinder web browsing through the proxy (such as `content-disposition`), or prevent `set-cookie` from setting new cookies.
+The `--strip=HEADERS` option removes the specified HTTP headers from the response. This can be useful to remove headers which hinder web browsing through the proxy (such as `content-disposition`), prevent `set-cookie` from setting new cookies, or remove inappropriate `transfer-encoding` headers).
 
 The `--guess-status` option attempts to guess the HTTP response status code.
 
