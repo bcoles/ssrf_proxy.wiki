@@ -114,7 +114,7 @@ Options:
 
 ```
 
-Refer to the [Usage](https://github.com/bcoles/ssrf_proxy/wiki/Usage) and [Example Usage](https://github.com/bcoles/ssrf_proxy/wiki/Example-Usage) guides for more information.
+Refer to the [Example Usage](https://github.com/bcoles/ssrf_proxy/wiki/Example-Usage) page for more information.
 
 
 ## Usage (ruby)
@@ -166,4 +166,4 @@ Use the `SSRFProxy::HTTP` object to send HTTP requests via the SSRF:
   ssrf.send_request(http)
 ```
 
-Refer to the [Usage](https://github.com/bcoles/ssrf_proxy/wiki/Usage) and [Example Usage](https://github.com/bcoles/ssrf_proxy/wiki/Example-Usage) guides for more information.
+Refer to the [Example Usage](https://github.com/bcoles/ssrf_proxy/wiki/Example-Usage) page for more information.
