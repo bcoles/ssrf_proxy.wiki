@@ -136,15 +136,15 @@ extension of the requested resource.)
 Forward client HTTP cookies through proxy to
 SSRF server.
 
-* `--forward-cookies`  
+* `--forward-cookies`
 * `opts[:forward_cookies]`
 
-### POST to URI
+### Request body to URI
 
 Convert POST parameters to GET parameters.
 
-* `--post-to-uri`
-* `opts[:post_to_uri]` 
+* `--body-to-uri`
+* `opts[:body_to_uri]`
 
 ### Authentication to URI
 
