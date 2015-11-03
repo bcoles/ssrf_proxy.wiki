@@ -77,7 +77,7 @@ ssrf-proxy -u "http://bwapp.local/bWAPP/rlfi.php?ip=&language=xxURLxx"
   --match "</form>\s*<br />\s*(.+)\s*</div>\s*<div id=\"side\">"
 ```
 
-bee-box has PHP errors enabled by default. The `--guess-status` option takes advantage of PHP errors to infer the appropriate HTTP response status code and message.
+bee-box has PHP errors enabled by default. The `--guess-status` option checks for common application error messages in the response to infer the appropriate HTTP response status code and message.
 
 ```sh
 ssrf-proxy -u "http://bwapp.local/bWAPP/rlfi.php?ip=&language=xxURLxx"
@@ -143,7 +143,7 @@ ssrf-proxy -u "http://bwapp.local/bWAPP/xxe-2.php"
   --rules urlencode
 ```
 
-bee-box has PHP errors enabled by default. The `--guess-status` option takes advantage of PHP errors to infer the appropriate HTTP response status code and message.
+bee-box has PHP errors enabled by default. The `--guess-status` option checks for common application error messages in the response to infer the appropriate HTTP response status code and message.
 
 ```sh
 ssrf-proxy -u "http://bwapp.local/bWAPP/xxe-2.php"
