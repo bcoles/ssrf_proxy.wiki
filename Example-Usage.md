@@ -7,6 +7,7 @@ The following examples make use of bWAPP [bee-box](http://sourceforge.net/projec
 * [[XXE|Example-Usage#xxe]]
 * [[Supported Tools|Example-Usage#supported-tools]]
   * [[curl|Example-Usage#curl]]
+  * [[proxychains|Example-Usage#proxychains]]
   * [[Web Browser|Example-Usage#web browser]]
   * [[sqlmap|Example-Usage#sqlmap]]
   * [[Arachni|Example-Usage#arachni]]
@@ -178,6 +179,21 @@ $ curl -isk -x http://127.0.0.1:8081/ http://127.0.0.1/
 
 Note the trailing `/` slash is required.
 
+
+#### proxychains
+
+Set SSRF Proxy as the proxy in proxychains.conf :
+
+```sh
+[ProxyList]
+http 127.0.0.1 8081
+```
+
+Preface commands with `proxychains` :
+
+```sh
+$ proxychains curl -isk http://127.0.0.1/
+```
 
 #### Web Browser
 
