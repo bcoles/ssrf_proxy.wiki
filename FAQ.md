@@ -7,15 +7,23 @@ Yes, check out the [[XXE|Example-Usage#xxe]] example on the [[Example Usage|Exam
 
 No
 
+**Are HTTP persistent connections / HTTP Keep-Alive / `Connection: keep-alive` supported?**
+
+No. Every client request requires a new TCP connection.
+
 **Is HTTP CONNECT tunneling supported?**
 
-Yes. HTTP CONNECT tunneling is supported, however SSL tunneling is not supported.
+Yes. HTTP CONNECT tunneling is supported, however every client request requires a new TCP connection.
+
+SSL tunneling is not supported.
 
 **Is proxychains supported?**
 
-Yes. HTTP CONNECT tunneling is supported, however SSL tunneling is not supported.
+Yes. HTTP CONNECT tunneling is supported, however every client request requires a new TCP connection.
 
 Check out the [[proxychains|Example-Usage#proxychains]] example on the [[Example Usage|Example-Usage]] page.
+
+SSL tunneling is not supported.
 
 **Is SSL Tunneling supported?**
 
