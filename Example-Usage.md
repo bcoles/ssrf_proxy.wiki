@@ -10,6 +10,7 @@ The following examples make use of bWAPP [bee-box](http://sourceforge.net/projec
   * [[proxychains|Example-Usage#proxychains]]
   * [[Web Browser|Example-Usage#web browser]]
   * [[sqlmap|Example-Usage#sqlmap]]
+  * [[Metasploit|Example-Usage#metasploit]]
   * [[Arachni|Example-Usage#arachni]]
   * [[Nikto|Example-Usage#nikto]]
   * [[ssrf-scan|Example-Usage#ssrf-scan]]
@@ -215,6 +216,15 @@ Using `--hex` and `--technique BT` (blind time-based) may provide better results
 
 Note that tweaking the `--timeout` option (default: 10 seconds) for SSRF Proxy may be necessary if a large number of timeouts are encountered.
 
+#### Metasploit
+
+```sh
+> use auxiliary/scanner/http/title 
+> set proxies http:127.0.0.1:8081 
+> set rhosts 127.0.0.1
+> set targeturi /phpmyadmin 
+> run
+```
 
 #### Arachni
 
