@@ -78,6 +78,18 @@ Encode IP address for blacklist evasion. (Modes: int, ipv6, oct, hex) (Default: 
 * `--ip-encoding=MODE`
 * `opts[:ip_encoding]`
 
+The following encodings are defined in [./lib/ssrf_proxy/http.rb](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb):
+
+```ruby
+    when 'int'
+      new_host = url.to_s.gsub!(host, "#{ip.to_u32}")
+    when 'ipv6'
+      new_host = url.to_s.gsub!(host, "#{ip.to_ipv6}")
+    when 'oct'
+      new_host = url.to_s.gsub!(host, "0#{ip.to_u32.to_s(8)}")
+    when 'hex'
+      new_host = url.to_s.gsub!(host, "0x#{ip.to_u32.to_s(16)}")
+```
 
 ### Rules
 
@@ -86,6 +98,32 @@ Rules for parsing client request for `xxURLxx`. (separated by ',') (Default: non
 * `--rules=RULES`
 * `opts[:rules]`
 
+Rules are executed in the order in which they are supplied. The following rules are defined in [./lib/ssrf_proxy/http.rb](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb):
+
+```ruby
+      when 'noproto'
+        str = str.gsub(/^https?:\/\//, '')
+      when 'nossl', 'http'
+        str = str.gsub(/^https:\/\//, 'http://')
+      when 'ssl', 'https'
+        str = str.gsub(/^http:\/\//, 'https://')
+      when 'base64'
+        str = Base64.encode64(str).chomp
+      when 'md4'
+        str = OpenSSL::Digest::MD4.hexdigest(str)
+      when 'md5'
+        md5 = Digest::MD5.new
+        md5.update str
+        str = md5.hexdigest
+      when 'sha1'
+        str = Digest::SHA1.hexdigest(str)
+      when 'reverse'
+        str = str.reverse
+      when 'urlencode'
+        str = CGI.escape(str)
+      when 'urldecode'
+        str = CGI.unescape(str)
+```
 
 ***
 
