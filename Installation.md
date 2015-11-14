@@ -24,6 +24,7 @@ gem install ssrf_proxy
 ### Windows
 
 ```sh
-# unsupported
-gem install ssrf_proxy
+# note: untested
+# install Ruby - http://rubyinstaller.org/
+gem.bat install ssrf_proxy
 ```
