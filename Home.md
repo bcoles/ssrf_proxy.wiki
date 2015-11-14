@@ -44,8 +44,7 @@ Ruby Gems:
 ## Installation
 
 ```sh
-$ bundle install
-$ rake install
+$ gem install ssrf_proxy
 ```
 
 Refer to the [Installation](https://github.com/bcoles/ssrf_proxy/wiki/Installation) guide for more information.
