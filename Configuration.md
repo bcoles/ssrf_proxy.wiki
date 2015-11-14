@@ -1,10 +1,39 @@
+## Options
+
+* [[Server Options|Configuration#server options]]
+  * [[Port|Configuration#port]]
+  * [[Interface|Configuration#interface]]
+* [[Connection Options|Configuration#connection options]]
+  * [[Proxy|Configuration#proxy]]
+* [[SSRF Request Options|Configuration#ssrf request options]]
+  * [[URL|Configuration#url]]
+  * [[Method|Configuration#method]]
+  * [[Post Data|Configuration#post data]]
+  * [[Cookie|Configuration#cookie]]
+  * [[User-Agent|Configuration#user agent]]
+  * [[Timeout|Configuration#timeout]]
+  * [[IP Encoding|Configuration#ip encoding]]
+  * [[Rules|Configuration#rules]]
+* [[HTTP Response Modification|Configuration#http response modification]]
+  * [[Match|Configuration#match]]
+  * [[Strip Headers|Configuration#strip]]
+  * [[Guess Status|Configuration#guess status]]
+  * [[Guess Content Type|Configuration#guess mime]]
+* [[Client Request Modification|Configuration#client request modification]]
+  * [[Forward Cookies|Configuration#guess status]]
+  * [[Request body to URI|Configuration#request body to uri]]
+  * [[Authentication to URI|Configuration#authentication to uri]]
+
+---
+
 ## Server Options
+
+The server options options apply to the `./bin/ssrf-proxy` proxy server tool and are not supported by the `SSRFProxy::HTTP` Ruby library.
+
 
 ### Port
 
 Listen port (Default: 8081).
-
-This option is used only by the `bin/ssrf-proxy` tool and is not supported by the `SSRFProxy::HTTP` Ruby library.
 
 * `-p, --port=PORT`
 
@@ -12,10 +41,11 @@ This option is used only by the `bin/ssrf-proxy` tool and is not supported by th
 
 Listen interface (Default: 127.0.0.1)
 
-This option is used only by the `bin/ssrf-proxy` tool and is not supported by the `SSRFProxy::HTTP` Ruby library.
-
 * `--interface=IP`
 
+---
+
+## Connection Options
 
 ### Proxy
 
@@ -36,7 +66,7 @@ SSRF URL with 'xxURLxx' placeholder
 
 * `-u, --url=URL`
 
-### HTTP Method
+### Method
 
 HTTP method (GET/POST/HEAD) (Default: GET)
 
@@ -78,7 +108,7 @@ Encode IP address for blacklist evasion. (Modes: int, ipv6, oct, hex) (Default: 
 * `--ip-encoding=MODE`
 * `opts[:ip_encoding]`
 
-The following encodings are defined in [./lib/ssrf_proxy/http.rb](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb):
+The following encodings are defined in [./lib/ssrf_proxy/http.rb:257](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb#L257):
 
 ```ruby
     when 'int'
@@ -98,7 +128,7 @@ Rules for parsing client request for `xxURLxx`. (separated by ',') (Default: non
 * `--rules=RULES`
 * `opts[:rules]`
 
-Rules are executed in the order in which they are supplied. The following rules are defined in [./lib/ssrf_proxy/http.rb](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb):
+Rules are executed in the order in which they are supplied. The following rules are defined in [./lib/ssrf_proxy/http.rb:291](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb#L291):
 
 ```ruby
       when 'noproto'
@@ -147,12 +177,16 @@ Headers to remove from the response.
 * `opts[:strip]`
 
 ### Guess Status
-Replaces response status code and message
-headers (determined by common strings in the
-response body, such as 404 Not Found.)
+
+Checks for common strings in the response
+(such as common page titles and application
+error messages) to infer the appropriate
+HTTP response status code and message.
 
 * `--guess-status`
 * `opts[:guess_status]`
+
+The common string matches are defined in [./lib/ssrf_proxy/http.rb:585](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb#L585).
 
 ### Guess Content Type
 
