@@ -1,7 +1,7 @@
 ### Ubuntu
 
 ```sh
-sudo apt-get install ruby ruby-dev rake rubygems git
+sudo apt-get install ruby ruby-dev rubygems git
 gem install ssrf_proxy
 ```
 
@@ -9,7 +9,7 @@ gem install ssrf_proxy
 ### Red Hat / Fedora
 
 ```sh
-sudo yum install ruby ruby-devel rake rubygems git
+sudo yum install ruby ruby-devel rubygems git
 gem install ssrf_proxy
 ```
 
@@ -23,4 +23,7 @@ gem install ssrf_proxy
 
 ### Windows
 
-Unsupported
+```sh
+# unsupported
+gem install ssrf_proxy
+```
