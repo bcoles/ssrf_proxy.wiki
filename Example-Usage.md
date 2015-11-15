@@ -9,6 +9,7 @@ The following examples make use of bWAPP [bee-box](http://sourceforge.net/projec
   * [[curl|Example-Usage#curl]]
   * [[proxychains|Example-Usage#proxychains]]
   * [[Web Browser|Example-Usage#web browser]]
+  * [[wget|Example-Usage#wget]]
   * [[sqlmap|Example-Usage#sqlmap]]
   * [[Metasploit|Example-Usage#metasploit]]
   * [[Arachni|Example-Usage#arachni]]
@@ -203,6 +204,14 @@ Set the web browser proxy to SSRF Proxy as a HTTP proxy.
 Note that rendering of assets within a browser (images, stylesheets, etc) will fail unless the `--guess-mime` option is supplied. Additionally, an accurate regex must be supplied to the `--match` option.
 
 Additionally, stripping unwanted headers such as `content-disposition` is often desirable - `--strip "content-disposition"`
+
+
+#### wget
+
+```sh
+$ export http_proxy=http://127.0.0.1:8081/
+$ wget --mirror --no-check-certificate --convert-links --adjust-extension --page-requisites --no-parent http://127.0.0.1/bWAPP/ 
+```
 
 #### sqlmap
 
