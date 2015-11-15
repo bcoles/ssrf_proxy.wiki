@@ -45,7 +45,9 @@ No.
 
 Yes, HTTPS requests are supported by the `SSRFProxy::HTTP#send_uri()` method in the Ruby library.
 
-SSL tunneling is not supported by the `bin/ssrf-proxy` server.
+SSL tunneling is not supported by the `./bin/ssrf-proxy` server, however a workaround exists.
+
+When the `ssl` [[rule|Configuration#rules]] is specified SSRF Proxy will change the URL scheme to `https` for *all* requests. This effectively allows communications with third-party servers using HTTPS. Note that changing the rules requires restarting the proxy.
 
 ---
 
