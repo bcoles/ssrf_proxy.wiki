@@ -1,3 +1,17 @@
+Frequently asked questions:
+
+* Is SSRF via XXE supported?
+* Is request smuggling supported?
+* Are HTTP persistent connections / HTTP Keep-Alive / `Connection: keep-alive` supported?
+* Is HTTP CONNECT tunneling supported?
+* Is proxychains supported?
+* Is SSL Tunneling supported?
+* Are client HTTPS requests supported?
+* Does SSRF Proxy support any protocols other than HTTP(S)?
+* Are SSRF requiring multiple requests supported?
+* Are upstream proxies supported?
+
+---
 
 **Is SSRF via XXE supported?**
 
@@ -61,3 +75,11 @@ No.
 **Are SSRF requiring multiple requests supported?**
 
 No.
+
+---
+
+**Are upstream proxies supported?**
+
+Yes, [[upstream HTTP proxies|Configuration#proxy]] are supported.
+
+An intermediary HTTP proxy (such as Burp) is required for SOCKS proxying.
