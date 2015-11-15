@@ -10,6 +10,7 @@ Frequently asked questions:
 * Does SSRF Proxy support any protocols other than HTTP(S)?
 * Are SSRF requiring multiple requests supported?
 * Are upstream proxies supported?
+* Is it possible to chain multiple SSRF together?
 
 ---
 
@@ -83,3 +84,11 @@ No.
 Yes, [[upstream HTTP proxies|Configuration#proxy]] are supported.
 
 An intermediary HTTP proxy (such as Burp) is required for SOCKS proxying.
+
+---
+
+**Is it possible to chain multiple SSRF together?**
+
+Yes, SSRF Proxy can be specified as an upstream HTTP proxy to another instance of SSRF Proxy with [[--proxy|Configuration#proxy]].
+
+It is not possible to use `SSRFProxy::HTTP` as a proxy in Ruby.
