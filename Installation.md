@@ -1,7 +1,7 @@
 ### Ubuntu / Debian
 
 ```sh
-sudo apt-get install ruby ruby-dev rubygems
+sudo apt-get install build-essential ruby ruby-dev rubygems
 gem install ssrf_proxy
 ```
 
@@ -45,14 +45,10 @@ source ~/.bash_profile
 rvm requirements
 
 # rvm - install preferred version of ruby with rvm
-# rvm install 1.9.3
-# rvm install 2.1.7
-rvm install 2.2.3
+rvm install 2.2.4
 
 # set gem executable as executable
-# chmod +x /usr/local/rvm/rubies/ruby-1.9.3/bin/gem
-# chmod +x /usr/local/rvm/rubies/ruby-2.1.7/bin/gem
-chmod +x /usr/local/rvm/rubies/ruby-2.2.3/bin/gem
+chmod +x /usr/local/rvm/rubies/ruby-2.2.4/bin/gem
 
 # install libyaml from OpenCSW
 # note: as per https://www.opencsw.org/packages/CSWlibyaml-dev/
