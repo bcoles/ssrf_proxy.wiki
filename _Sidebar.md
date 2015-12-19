@@ -2,5 +2,6 @@
 * [[Installation|Installation]]
 * [[Configuration|Configuration]]
 * [[Example Usage|Example Usage]]
+* [[Tests|Tests]]
 * [[Resources|Resources]]
 * [[FAQ|FAQ]]
