@@ -14,6 +14,24 @@ gem install ssrf_proxy
 ```
 
 
+### BSD
+
+```
+sudo pkg install bash curl
+
+# rvm - install rvm
+cd /tmp
+curl -sSL https://get.rvm.io -o installer.sh
+bash installer.sh stable
+
+# rvm - install preferred version of ruby with rvm
+rvm install 2.2.4
+
+# install SSRF Proxy gem
+gem install ssrf_proxy
+```
+
+
 ### Mac OSX
 
 Mac OSX is not officially supported. Attempt at your own risk.
