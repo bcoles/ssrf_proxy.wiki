@@ -1,3 +1,5 @@
+## Linux
+
 ### Ubuntu / Debian / Kali
 
 ```sh
@@ -10,24 +12,6 @@ gem install ssrf_proxy
 
 ```sh
 sudo yum install ruby ruby-devel rubygems
-gem install ssrf_proxy
-```
-
-
-### BSD
-
-```
-sudo pkg install bash curl
-
-# rvm - install rvm
-cd /tmp
-curl -sSL https://get.rvm.io -o installer.sh
-bash installer.sh stable
-
-# rvm - install preferred version of ruby with rvm
-rvm install 2.2.4
-
-# install SSRF Proxy gem
 gem install ssrf_proxy
 ```
 
@@ -49,16 +33,45 @@ rvm install 2.2.4
 gem install ssrf_proxy
 ```
 
+***
 
-### Mac OSX
+## BSD
 
-Mac OSX is not officially supported. Attempt at your own risk.
+### FreeBSD
 
-```sh
-brew install rbenv rbenv-gem-rehash ruby-build rubygems
+```
+sudo pkg install bash curl
+
+# rvm - install rvm
+cd /tmp
+curl -sSL https://get.rvm.io -o installer.sh
+bash installer.sh stable
+
+# rvm - install preferred version of ruby with rvm
+rvm install 2.2.4
+
+# install SSRF Proxy gem
 gem install ssrf_proxy
 ```
 
+
+### HardenedBSD
+
+```
+pkg install bash curl ruby rubygem-bundler
+gem install ssrf_proxy
+```
+
+
+### OpenBSD
+
+```
+pkg_add -i -v bash curl ruby ruby-gems
+gem install ssrf_proxy
+```
+
+
+***
 
 ### Windows
 
@@ -74,6 +87,18 @@ ruby dk.rb install
 gem install ssrf_proxy
 ```
 
+***
+
+### Mac OSX
+
+Mac OSX is not officially supported. Attempt at your own risk.
+
+```sh
+brew install rbenv rbenv-gem-rehash ruby-build rubygems
+gem install ssrf_proxy
+```
+
+***
 
 ### Solaris 11
 
