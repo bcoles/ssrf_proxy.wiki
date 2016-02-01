@@ -1,4 +1,4 @@
-### Ubuntu / Debian
+### Ubuntu / Debian / Kali
 
 ```sh
 sudo apt-get install build-essential ruby ruby-dev rubygems
@@ -59,6 +59,22 @@ brew install rbenv rbenv-gem-rehash ruby-build rubygems
 gem install ssrf_proxy
 ```
 
+
+### Windows
+
+```sh
+# Download and install Ruby - http://rubyinstaller.org/downloads/
+
+# Download and install DevKit - http://github.com/oneclick/rubyinstaller/wiki/Development-Kit
+cd C:\DevKit
+ruby dk.rb init
+ruby dk.rb install
+
+# install SSRF Proxy gem
+gem install ssrf_proxy
+```
+
+
 ### Solaris 11
 
 Solaris is not officially supported. Attempt at your own risk.
@@ -98,15 +114,4 @@ export PATH="$PATH:/usr/ccs/bin:/usr/sfw/bin"
 
 # install SSRF Proxy gem
 gem install ssrf_proxy
-```
-
-### Windows
-
-Windows is not officially supported. Attempt at your own risk.
-
-```sh
-# install Ruby - http://rubyinstaller.org/
-
-# install SSRF Proxy gem
-gem.bat install ssrf_proxy
 ```
