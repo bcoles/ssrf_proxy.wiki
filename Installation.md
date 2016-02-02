@@ -16,6 +16,15 @@ gem install ssrf_proxy
 ```
 
 
+### Arch Linux
+
+```
+pacman -S base-devel ruby
+PATH="$(ruby -e 'print Gem.user_dir')/bin:$PATH"
+gem install ssrf_proxy
+```
+
+
 ### ElementaryOS
 
 ```
