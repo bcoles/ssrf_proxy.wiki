@@ -14,7 +14,6 @@ The following examples make use of bWAPP [bee-box](http://sourceforge.net/projec
   * [[Metasploit|Example-Usage#metasploit]]
   * [[Arachni|Example-Usage#arachni]]
   * [[Nikto|Example-Usage#nikto]]
-  * [[ssrf-scan|Example-Usage#ssrf-scan]]
 
 ***
 
@@ -191,6 +190,13 @@ Set SSRF Proxy as the proxy in proxychains.conf :
 http 127.0.0.1 8081
 ```
 
+Also disable DNS lookups in proxychains.conf :
+
+```sh
+# Proxy DNS requests - no leak for DNS data
+#proxy_dns 
+```
+
 Preface commands with `proxychains` :
 
 ```sh
@@ -270,9 +276,3 @@ WhatWeb can be used to fingerprint web servers and applications.
 ```sh
 $ whatweb --proxy 127.0.0.1:8081 http://127.0.0.1/
 ```
-
-#### ssrf-scan
-
-[bin/ssrf-scan](https://github.com/bcoles/ssrf_proxy/blob/master/bin/ssrf-scan) makes use of many of the same command-line arguments as [bin/ssrf-proxy](https://github.com/bcoles/ssrf_proxy/blob/master/bin/ssrf-proxy).
-
-It simply creates a new `SSRFProxy::HTTP` object and scans a specified host (default: 127.0.0.1) for software such as Apache mod_status, CouchDB, redis, etc.
