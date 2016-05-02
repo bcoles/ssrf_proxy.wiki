@@ -5,13 +5,14 @@
   * [[Interface|Configuration#interface]]
 * [[Connection Options|Configuration#connection options]]
   * [[Proxy|Configuration#proxy]]
+  * [[Insecure|Configuration#insecure]]
+  * [[Timeout|Configuration#timeout]]
 * [[SSRF Request Options|Configuration#ssrf request options]]
   * [[URL|Configuration#url]]
   * [[Method|Configuration#method]]
   * [[Post Data|Configuration#post data]]
   * [[Cookie|Configuration#cookie]]
   * [[User-Agent|Configuration#user agent]]
-  * [[Timeout|Configuration#timeout]]
   * [[IP Encoding|Configuration#ip encoding]]
   * [[Rules|Configuration#rules]]
 * [[HTTP Response Modification|Configuration#http response modification]]
@@ -55,6 +56,19 @@ Upstream HTTP proxy
 * `--proxy=PROXY`
 * `opts[:proxy]`
 
+### Insecure
+
+Skip server SSL certificate validation.
+
+* `--insecure`
+* `opts[:insecure]`
+
+### Connection Timeout
+
+Connection timeout in seconds (Default: 10)
+
+* `--timeout=SECONDS`
+* `opts[:timeout]`
 
 ***
 
@@ -95,12 +109,6 @@ HTTP user-agent (Default: Mozilla/5.0)
 * `--user-agent=AGENT`
 * `opts[:user_agent]`
 
-### Connection Timeout
-
-Connection timeout in seconds (Default: 10)
-
-* `--timeout=SECONDS`
-* `opts[:timeout]`
 
 ### IP Encoding
 
