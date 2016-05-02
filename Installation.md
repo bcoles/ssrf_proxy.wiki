@@ -146,6 +146,9 @@ pkgadd -d http://get.opencsw.org/now
 # add /usr/ccs/bin and /usr/sfw/bin to $PATH
 export PATH="$PATH:/usr/ccs/bin:/usr/sfw/bin"
 
+# add gmake to $PATH
+export MAKE=/usr/bin/gmake
+
 # install SSRF Proxy gem
 gem install ssrf_proxy
 ```
