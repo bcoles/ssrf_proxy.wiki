@@ -17,6 +17,7 @@
 * [[HTTP Response Modification|Configuration#http response modification]]
   * [[Match|Configuration#match]]
   * [[Strip Headers|Configuration#strip]]
+  * [[Decode HTML|Configuration#decode html]]
   * [[Guess Status|Configuration#guess status]]
   * [[Guess Content Type|Configuration#guess mime]]
 * [[Client Request Modification|Configuration#client request modification]]
@@ -103,23 +104,11 @@ Connection timeout in seconds (Default: 10)
 
 ### IP Encoding
 
-Encode IP address for blacklist evasion. (Modes: int, ipv6, oct, hex) (Default: none)
+Encode IP address for blacklist evasion. (Modes: int, ipv6, oct, hex, dotted_hex) (Default: none)
 
 * `--ip-encoding=MODE`
 * `opts[:ip_encoding]`
 
-The following encodings are defined in [./lib/ssrf_proxy/http.rb:257](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb#L257):
-
-```ruby
-    when 'int'
-      new_host = url.to_s.gsub!(host, "#{ip.to_u32}")
-    when 'ipv6'
-      new_host = url.to_s.gsub!(host, "#{ip.to_ipv6}")
-    when 'oct'
-      new_host = url.to_s.gsub!(host, "0#{ip.to_u32.to_s(8)}")
-    when 'hex'
-      new_host = url.to_s.gsub!(host, "0x#{ip.to_u32.to_s(16)}")
-```
 
 ### Rules
 
@@ -128,32 +117,7 @@ Rules for parsing client request for `xxURLxx`. (separated by ',') (Default: non
 * `--rules=RULES`
 * `opts[:rules]`
 
-Rules are executed in the order in which they are supplied. The following rules are defined in [./lib/ssrf_proxy/http.rb:291](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb#L291):
-
-```ruby
-      when 'noproto'
-        str = str.gsub(/^https?:\/\//, '')
-      when 'nossl', 'http'
-        str = str.gsub(/^https:\/\//, 'http://')
-      when 'ssl', 'https'
-        str = str.gsub(/^http:\/\//, 'https://')
-      when 'base64'
-        str = Base64.encode64(str).chomp
-      when 'md4'
-        str = OpenSSL::Digest::MD4.hexdigest(str)
-      when 'md5'
-        md5 = Digest::MD5.new
-        md5.update str
-        str = md5.hexdigest
-      when 'sha1'
-        str = Digest::SHA1.hexdigest(str)
-      when 'reverse'
-        str = str.reverse
-      when 'urlencode'
-        str = CGI.escape(str)
-      when 'urldecode'
-        str = CGI.unescape(str)
-```
+Rules are executed in the order in which they are supplied.
 
 ***
 
@@ -176,6 +140,13 @@ Headers to remove from the response.
 * `--strip=HEADERS`
 * `opts[:strip]`
 
+### Decode HTML
+
+Decodes HTML entities in the HTTP response body.
+
+* `--decode-html`
+* `opts[:decode_html]`
+
 ### Guess Status
 
 Checks for common strings in the response
@@ -186,7 +157,6 @@ HTTP response status code and message.
 * `--guess-status`
 * `opts[:guess_status]`
 
-The common string matches are defined in [./lib/ssrf_proxy/http.rb:585](https://github.com/bcoles/ssrf_proxy/blob/master/lib/ssrf_proxy/http.rb#L585).
 
 ### Guess Content Type
 
