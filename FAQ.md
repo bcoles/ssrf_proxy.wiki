@@ -41,7 +41,9 @@ No, HTTP Keep-Alive / `Connection: keep-alive` is not supported. Every client re
 
 **Is HTTP CONNECT tunneling supported?**
 
-Yes. HTTP CONNECT tunneling is supported, however every client request requires a new TCP connection.
+The HTTP `CONNECT` verb is supported. SSRF Proxy will attempt to connect to the destination server via the configured SSRF and, if successful, will send the subsequent client HTTP request.
+
+Note that only one HTTP request is permitted for every CONNECT request. As such, using SSRF Proxy as a CONNECT proxy will result in two requests to the SSRF server for every client request.
 
 SSL tunneling is not supported.
 
@@ -49,9 +51,11 @@ SSL tunneling is not supported.
 
 **Is proxychains supported?**
 
-Yes. HTTP CONNECT tunneling is supported, however every client request requires a new TCP connection.
+Yes. Check out the [[proxychains|Example-Usage#proxychains]] example on the [[Example Usage|Example-Usage]] page.
 
-Check out the [[proxychains|Example-Usage#proxychains]] example on the [[Example Usage|Example-Usage]] page.
+The HTTP `CONNECT` verb is supported. SSRF Proxy will attempt to connect to the destination server via the configured SSRF and, if successful, will send the subsequent client HTTP request.
+
+Note that only one HTTP request is permitted for every CONNECT request. As such, using SSRF Proxy as a CONNECT proxy will result in two requests to the SSRF server for every client request.
 
 SSL tunneling is not supported.
 
@@ -67,9 +71,9 @@ No.
 
 Yes, HTTPS requests are supported by the `SSRFProxy::HTTP#send_uri()` method in the Ruby library.
 
-SSL tunneling is not supported by the `./bin/ssrf-proxy` server, however a workaround exists.
+The SSRF Proxy server is not a HTTPS proxy and does not support SSL tunneling, however a workaround exists.
 
-When the `ssl` [[rule|Configuration#rules]] is specified SSRF Proxy will change the URL scheme to `https` for *all* requests. This effectively allows communications with third-party servers using HTTPS. Note that changing the rules requires restarting the proxy.
+When the `ssl` [[rule|Configuration#rules]] is specified SSRF Proxy will change the URL scheme to `https` for *all* client requests. This effectively allows communications with third-party servers using HTTPS. Note that changing the rules requires restarting the proxy.
 
 ---
 
@@ -87,9 +91,7 @@ No.
 
 **Are upstream proxies supported?**
 
-Yes, [[upstream HTTP proxies|Configuration#proxy]] are supported.
-
-An intermediary HTTP proxy (such as Burp) is required for SOCKS proxying.
+Yes. HTTP, HTTPS and SOCKS [[proxies|Configuration#proxy]] are supported.
 
 ---
 
