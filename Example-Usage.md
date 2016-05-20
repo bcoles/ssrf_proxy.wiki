@@ -162,7 +162,7 @@ ssrf-proxy -u "http://bwapp.local/bWAPP/xxe-2.php"
 
 The tools in this section are known to work with SSRF Proxy.
 
-SSRF Proxy supports HTTP CONNECT tunneling. SSL tunneling is not supported.
+SSRF Proxy supports the HTTP `CONNECT` verb. SSL tunneling is not supported.
 
 For best results, ensure SSRF Proxy is configured with the following options, where possible:
 * `--match=REGEX`
@@ -176,9 +176,11 @@ For best results, ensure SSRF Proxy is configured with the following options, wh
 
 ```sh
 $ curl -isk -x http://127.0.0.1:8081/ http://127.0.0.1/
+
+$ curl -isk -x http://127.0.0.1:8081/ http://127.0.0.1/ --proxytunnel
 ```
 
-Note the trailing `/` slash is required.
+Note the trailing `/` slash is required for old versions of cURL.
 
 
 #### proxychains
