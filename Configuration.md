@@ -23,8 +23,10 @@
   * [[Guess Content Type|Configuration#guess mime]]
 * [[Client Request Modification|Configuration#client request modification]]
   * [[Forward Cookies|Configuration#guess status]]
+  * [[Cookies to URI|Configuration#cookies to uri]]
   * [[Request body to URI|Configuration#request body to uri]]
   * [[Authentication to URI|Configuration#authentication to uri]]
+  * [[IP Encoding|Configuration#ip encoding]]
 
 ---
 
@@ -183,23 +185,35 @@ extension of the requested resource.)
 
 ### Forward Cookies
 
-Forward client HTTP cookies through proxy to
-SSRF server.
+Forward client HTTP cookies through proxy to SSRF server.
 
 * `--forward-cookies`
 * `opts[:forward_cookies]`
 
+### Cookies to URI
+
+Add client request cookies to URI query.
+
+* `--cookies-to-uri`
+* `opts[:cookies_to_uri]`
+
 ### Request body to URI
 
-Convert POST parameters to GET parameters.
+Add client request body to URI query.
 
 * `--body-to-uri`
 * `opts[:body_to_uri]`
 
 ### Authentication to URI
 
-Move HTTP basic authentication credentials
-to URI. (Example: http://[user:pass]@host/)
+Move HTTP basic authentication credentials to URI. (Example: http://[user:pass]@host/)
 
 * `--auth-to-uri`
 * `opts[:auth_to_uri]`
+
+### IP Encoding
+
+Encode client request host IP address. (Modes: int, ipv6, oct, hex, dotted_hex)
+
+* `--ip-encoding`
+* `opts[:ip_encoding]`
