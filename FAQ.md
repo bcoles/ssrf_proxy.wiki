@@ -17,7 +17,7 @@ Frequently asked questions:
 
 **Is SSRF via XXE supported?**
 
-Yes, check out the [[XXE|Example-Usage#xxe]] example on the [[Example Usage|Example-Usage]] page.
+Yes, check out the [[XXE|Configuration Examples#xxe]] example on the [[Configuration Examples|Configuration Examples]] page.
 
 ---
 
@@ -51,7 +51,7 @@ SSL tunneling is not supported.
 
 **Is proxychains supported?**
 
-Yes. Check out the [[proxychains|Example-Usage#proxychains]] example on the [[Example Usage|Example-Usage]] page.
+Yes. Check out the [[proxychains|Supported Tools#proxychains]] example on the [[Supported Tools|Supported Tools]] page.
 
 The HTTP `CONNECT` verb is supported. SSRF Proxy will attempt to connect to the destination server via the configured SSRF and, if successful, will send the subsequent client HTTP request.
 
