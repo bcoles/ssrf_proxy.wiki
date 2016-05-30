@@ -5,7 +5,7 @@
   |___|___|_| |_|     |  _|_| |___|_,_|_  |
                       |_|             |___|
 
-               SSRF Proxy v0.0.2
+               SSRF Proxy v0.0.3
     https://github.com/bcoles/ssrf_proxy
 ```
 
@@ -31,7 +31,7 @@ as blind time-based SQL injection with sqlmap.
 
 ## Requirements
 
-Ruby
+Ruby 1.9.3 or newer
 
 Ruby Gems:
 - celluloid-io
@@ -39,6 +39,9 @@ Ruby Gems:
 - logger
 - colorize
 - ipaddress
+- base32
+- htmlentities
+- socksify
 
 
 ## Installation
@@ -53,20 +56,6 @@ Refer to the [Installation](https://github.com/bcoles/ssrf_proxy/wiki/Installati
 ## Usage (command line)
 
 ```
-$ ssrf-proxy -h
-
-_______________________________________________
-                ___                            
-    ___ ___ ___|  _|    ___ ___ ___ _ _ _ _    
-   |_ -|_ -|  _|  _|   | . |  _| . |_'_| | |   
-   |___|___|_| |_|     |  _|_| |___|_,_|_  |   
-                       |_|             |___|   
-
-                SSRF Proxy v0.0.2
-      https://github.com/bcoles/ssrf_proxy
-
-_______________________________________________
-
 Usage:   ssrf-proxy [options] -u <SSRF URL>
 Example: ssrf-proxy -u http://target/?url=xxURLxx
 Options:
@@ -78,38 +67,48 @@ Options:
   Server options:
    -p, --port=PORT        Listen port (Default: 8081)
        --interface=IP     Listen interface (Default: 127.0.0.1)
-       --proxy=PROXY      Upstream HTTP proxy
 
   SSRF request options:
    -u, --url=URL          SSRF URL with 'xxURLxx' placeholder
-       --method=METHOD    HTTP method (GET/POST/HEAD) (Default: GET)
+       --method=METHOD    HTTP method (GET/HEAD/DELETE/POST/PUT)
+                          (Default: GET)
        --post-data=DATA   HTTP post data
        --cookie=COOKIE    HTTP cookies (separated by ';')
        --user-agent=AGENT HTTP user-agent (Default: Mozilla/5.0)
-       --timeout=SECONDS  Connection timeout in seconds (Default: 10)
-       --ip-encoding=MODE Encode IP address for blacklist evasion.
-                          (Modes: int, ipv6, oct, hex) (Default: none)
        --rules=RULES      Rules for parsing client request for xxURLxx
                           (separated by ',') (Default: none)
 
+  SSRF connection options:
+       --proxy=PROXY      Use a proxy to connect to the server.
+                          (Supported proxies: http, https, socks)
+       --insecure         Skip server SSL certificate validation.
+       --timeout=SECONDS  Connection timeout in seconds (Default: 10)
+
   HTTP response modification:
        --match=REGEX      Regex to match response body content.
-                          (Default: \A(.+)\z)
+                          (Default: \A(.*)\z)
        --strip=HEADERS    Headers to remove from the response.
                           (separated by ',') (Default: none)
+       --decode-html      Decode HTML entities in response body.
        --guess-status     Replaces response status code and message
                           headers (determined by common strings in the
                           response body, such as 404 Not Found.)
        --guess-mime       Replaces response content-type header with the
                           appropriate mime type (determined by the file
                           extension of the requested resource.)
+       --ask-password     Prompt for password on authentication failure.
+                          Adds a 'WWW-Authenticate' HTTP header to the
+                          response if the response code is 401.
 
   Client request modification:
        --forward-cookies  Forward client HTTP cookies through proxy to
                           SSRF server.
-       --body-to-uri      Convert POST parameters to GET parameters.
-       --auth-to-uri      Move HTTP basic authentication credentials
-                          to URI. (Example: http://[user:pass]@host/)
+       --cookies-to-uri   Add client request cookies to URI query.
+       --body-to-uri      Add client request body to URI query.
+       --auth-to-uri      Use client request basic authentication
+                          credentials in request URI.
+       --ip-encoding=MODE Encode client request host IP address.
+                          (Modes: int, ipv6, oct, hex, dotted_hex)
 
 ```
 
