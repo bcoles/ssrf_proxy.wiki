@@ -13,7 +13,6 @@
   * [[Post Data|Configuration#post data]]
   * [[Cookie|Configuration#cookie]]
   * [[User-Agent|Configuration#user agent]]
-  * [[IP Encoding|Configuration#ip encoding]]
   * [[Rules|Configuration#rules]]
 * [[HTTP Response Modification|Configuration#http response modification]]
   * [[Match|Configuration#match]]
@@ -110,14 +109,6 @@ HTTP user-agent (Default: Mozilla/5.0)
 
 * `--user-agent=AGENT`
 * `opts[:user_agent]`
-
-
-### IP Encoding
-
-Encode IP address for blacklist evasion. (Modes: int, ipv6, oct, hex, dotted_hex) (Default: none)
-
-* `--ip-encoding=MODE`
-* `opts[:ip_encoding]`
 
 
 ### Rules
