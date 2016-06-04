@@ -1,11 +1,11 @@
 This section contains SSRF Proxy usage patterns for known SSRF vulnerabilities.
 
-* [PHProxy](Vulnerable Software#PHProxy)
-* [Glype](Vulnerable Software#Glype)
-* [php-simple-proxy](Vulnerable Software#php-simple-proxy)
-* [php-json-proxy](Vulnerable Software#php-json-proxy)
-* [miniProxy](Vulnerable Software#miniProxy)
-* [GeoNode](Vulnerable Software#GeoNode)
+* [[PHProxy|Vulnerable-Software#PHProxy]]
+* [[Glype|Vulnerable-Software#Glype]]
+* [[php-simple-proxy|Vulnerable-Software#php-simple-proxy]]
+* [[php-json-proxy|Vulnerable-Software#php-json-proxy]]
+* [[miniProxy|Vulnerable-Software#miniProxy]]
+* [[GeoNode|Vulnerable-Software#GeoNode]]
 
 ***
 
@@ -65,7 +65,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 * `--unescape` should be used as the output is escaped.
 
 
-# php-json-proxy
+### php-json-proxy
 
 [php-json-proxy](https://github.com/maanas/php-json-proxy/) is a simple PHP proxy which allows websites to bypass the same origin policy. The JsonProxy.php file allows unauthenticated users to perform SSRF.
 
@@ -86,7 +86,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 * `--unescape` should be used as the output is escaped.
 
 
-# miniProxy
+### miniProxy
 
 [miniProxy](https://github.com/joshdick/miniProxy) is a web-based proxy script written in PHP. The miniProxy.php file allows unauthenticted users to perform SSRF.
 
