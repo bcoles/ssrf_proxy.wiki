@@ -4,6 +4,7 @@
 * [[Example Usage|Example Usage]]
   * [[Configuration Examples|Configuration Examples]]
   * [[Supported Tools|Supported Tools]]
+  * [[Vulnerable Software|Vulnerable Software]]
 * [[Tests|Tests]]
 * [[Resources|Resources]]
 * [[FAQ|FAQ]]
