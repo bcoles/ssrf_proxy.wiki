@@ -1,11 +1,11 @@
 This section contains SSRF Proxy usage patterns for known SSRF vulnerabilities.
 
-* [[PHProxy|Vulnerable-Software#PHProxy]]
-* [[Glype|Vulnerable-Software#Glype]]
+* [[PHProxy|Vulnerable-Software#phproxy]]
+* [[Glype|Vulnerable-Software#glype]]
 * [[php-simple-proxy|Vulnerable-Software#php-simple-proxy]]
 * [[php-json-proxy|Vulnerable-Software#php-json-proxy]]
-* [[miniProxy|Vulnerable-Software#miniProxy]]
-* [[GeoNode|Vulnerable-Software#GeoNode]]
+* [[miniProxy|Vulnerable-Software#miniproxy]]
+* [[GeoNode|Vulnerable-Software#geonode]]
 
 ***
 
