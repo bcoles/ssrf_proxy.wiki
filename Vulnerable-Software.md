@@ -27,6 +27,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 * `--auth-to-uri` can be used as the proxy supports authentication in URLs.
 * `--forward-cookies` can be used as the proxy has a cookie jar.
 
+***
 
 ### Glype
 
@@ -45,6 +46,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 * The proxy makes use of anti-hotlinking functionality. A cookie is required to access the proxy and must be provided like so: `--cookie "s=<COOKIE>"`
 * `--forward-cookies` can be used as the proxy has a cookie jar.
 
+***
 
 ### php-simple-proxy
 
@@ -65,6 +67,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 * `--match 'contents":"(.*)"}\z'` should be used to extract the response from the JSON output.
 * `--unescape` should be used as the output is escaped.
 
+***
 
 ### php-json-proxy
 
@@ -86,6 +89,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 * `--match 'contents":"(.*)"}\z'` should be used to extract the response from the JSON output.
 * `--unescape` should be used as the output is escaped.
 
+***
 
 ### miniProxy
 
@@ -102,6 +106,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 * `--auth-to-uri` can be used as the proxy supports authentication in URLs.
 * `--match '\}\)\(\);</script>(.+)'` should be used to extract the response.
 
+***
 
 ### cors-proxy
 
@@ -111,13 +116,14 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 $ ssrf-proxy --guess-mime --guess-status --ask-password
   --body-to-uri --cookies-to-uri
   --rules urlencode
-  --url "http://172.16.191.133/cors-proxy/index.php?get=xxURLxx"
+  --url "http://cors-proxy.local/cors-proxy/index.php?get=xxURLxx"
 ```
 
 * The proxy returns the response, so `--guess-status` can be used.
 * `--auth-to-uri` can be used as the proxy supports authentication in URLs.
 * The default `--match` is sufficient as the response body contains only the HTTP response.
 
+***
 
 ### GeoNode
 
