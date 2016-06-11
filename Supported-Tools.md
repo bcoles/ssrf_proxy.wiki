@@ -6,9 +6,13 @@ For best results, ensure SSRF Proxy is configured with the following options, wh
 * `--match=REGEX`
 * `--guess-status`
 * `--guess-mine`
+* `--forward-method`
+* `--forward-headers`
+* `--forward-body`
 * `--forward-cookies`
 * `--body-to-uri`
 * `--auth-to-uri`
+* `--cookies-to-uri`
 
 ***
 
@@ -21,7 +25,8 @@ For best results, ensure SSRF Proxy is configured with the following options, wh
 * [[Metasploit|Supported-Tools#metasploit]]
 * [[Arachni|Supported-Tools#arachni]]
 * [[Nikto|Supported-Tools#nikto]]
-* [[WhatWeb|Supported-Tools#WhatWeb]]
+* [[WhatWeb|Supported-Tools#whatweb]]
+* [[Socker|Supported-Tools#shocker]]
 
 
 #### curl
@@ -61,7 +66,7 @@ $ proxychains curl -isk http://127.0.0.1/
 
 Set the web browser proxy to SSRF Proxy as a HTTP proxy.
 
-Note that rendering of assets within a browser (images, stylesheets, etc) will fail unless the `--guess-mime` option is supplied. Additionally, an accurate regex must be supplied to the `--match` option.
+Note that rendering of assets within a browser (images, stylesheets, etc) will likely fail unless the server returns the response headers from the destination server, or the `--guess-mime` option is supplied. Additionally, an accurate regex must be supplied to the `--match` option, else the asset will be corrupted.
 
 Additionally, stripping unwanted headers such as `content-disposition` is often desirable - `--strip "content-disposition"`
 
@@ -75,7 +80,7 @@ $ wget --mirror --no-check-certificate --convert-links --adjust-extension --page
 
 #### sqlmap
 
-sqlmap can be used to exploit SQL injection vulnerabilities through SSRF Proxy.
+[sqlmap](http://sqlmap.org/) can be used to exploit SQL injection vulnerabilities through SSRF Proxy.
 
 ```sh
 $ sqlmap -u "http://sqli.example/query.php?query=test" --proxy "http://127.0.0.1:8081" --dbms mysql -p query --technique BT --banner 
@@ -88,7 +93,7 @@ Note that tweaking the `--timeout` option (default: 10 seconds) for SSRF Proxy m
 
 #### nmap
 
-You may be able to perform TCP port scanning with nmap using the TCP `connect()` scan technique (`-sT`) in combination with [[proxychains|Supported-Tools#proxychains]].
+You may be able to perform TCP port scanning with [nmap](https://nmap.org/) using the TCP `connect()` scan technique (`-sT`) in combination with [[proxychains|Supported-Tools#proxychains]].
 
 ```sh
 $ proxychains nmap -sT -p <PORTS> 127.0.0.1
@@ -115,7 +120,7 @@ nmap OS detection and UDP scanning does not work through HTTP proxies and will n
 $ arachni --http-proxy 127.0.0.1:8081 "http://127.0.0.2/"
 ```
 
-Note that Arachni cannot scan `127.0.0.1`; instead `127.0.0.2` is used.
+Note that [Arachni](http://www.arachni-scanner.com/) cannot scan `127.0.0.1`; instead `127.0.0.2` is used.
 
 
 #### nikto
@@ -139,8 +144,16 @@ Note that nikto may identify a large number of false positives if the SSRF serve
 
 #### WhatWeb
 
-WhatWeb can be used to fingerprint web servers and applications.
+[WhatWeb](https://github.com/urbanadventurer/WhatWeb) can be used to fingerprint web servers and applications.
 
 ```sh
 $ whatweb --proxy 127.0.0.1:8081 http://127.0.0.1/
+```
+
+#### Shocker
+
+[Shocker](https://github.com/nccgroup/shocker) can be used to exploit servers vulnerable to ShellShock if the SSRF allows forwarding HTTP headers, specifically the `Content-Type` header.
+
+```sh
+$ ./shocker.py --proxy 127.0.0.1:8081 -H 127.0.0.1
 ```
