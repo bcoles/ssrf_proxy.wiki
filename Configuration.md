@@ -6,7 +6,7 @@
 * [[Connection Options|Configuration#connection options]]
   * [[Proxy|Configuration#proxy]]
   * [[Insecure|Configuration#insecure]]
-  * [[Timeout|Configuration#timeout]]
+  * [[Timeout|Configuration#connection timeout]]
 * [[SSRF Request Options|Configuration#ssrf request options]]
   * [[URL|Configuration#url]]
   * [[Method|Configuration#method]]
@@ -16,12 +16,18 @@
   * [[Rules|Configuration#rules]]
 * [[HTTP Response Modification|Configuration#http response modification]]
   * [[Match|Configuration#match]]
-  * [[Strip Headers|Configuration#strip]]
+  * [[Strip Headers|Configuration#strip headers]]
   * [[Decode HTML|Configuration#decode html]]
+  * [[Unescape|Configuration#unescape]]
   * [[Guess Status|Configuration#guess status]]
-  * [[Guess Content Type|Configuration#guess mime]]
+  * [[Guess Content Type|Configuration#guess content type]]
+  * [[Timeout OK|Configuration#timeout ok]]
+  * [[Ask Password|Configuration#ask password]]
 * [[Client Request Modification|Configuration#client request modification]]
-  * [[Forward Cookies|Configuration#guess status]]
+  * [[Forward Method|Configuration#forward method]]
+  * [[Forward Headers|Configuration#forward headers]]
+  * [[Forward Body|Configuration#forward body]]
+  * [[Forward Cookies|Configuration#forward cookies]]
   * [[Cookies to URI|Configuration#cookies to uri]]
   * [[Request body to URI|Configuration#request body to uri]]
   * [[Authentication to URI|Configuration#authentication to uri]]
@@ -52,7 +58,7 @@ Listen interface (Default: 127.0.0.1)
 
 ### Proxy
 
-Upstream HTTP proxy
+Upstream HTTP proxy. Supported proxies: http, https, socks.
 
 * `--proxy=PROXY`
 * `opts[:proxy]`
@@ -143,10 +149,17 @@ Headers to remove from the response.
 
 ### Decode HTML
 
-Decodes HTML entities in the HTTP response body.
+Decodes HTML entities in response body.
 
 * `--decode-html`
 * `opts[:decode_html]`
+
+### Unescape
+
+Unescape special characters in response body.
+
+* `--unescape`
+* `opts[:unescape]`
 
 ### Guess Status
 
@@ -168,11 +181,48 @@ extension of the requested resource.)
 * `--guess-mime`
 * `opts[:guess_mime]`
 
+### Timeout OK
+
+Replaces timeout HTTP status code 504 with 200.
+
+* `--timeout-ok`
+* `opts[:timeout_ok]`
+
+### Ask Password
+
+Prompt for password on authentication failure.
+Adds a 'WWW-Authenticate' HTTP header to the
+response if the response code is 401.
+
+* `--ask-password`
+* `opts[:ask_password]`
+
 
 ***
 
 
 ## Client Request Modification
+
+### Forward Method
+
+Forward client request method through proxy to SSRF server.
+
+* `--forward-method`
+* `opts[:forward_method]`
+
+### Forward Headers
+
+Forward all client request headers through proxy to SSRF server.
+
+* `--forward-headers`
+* `opts[:forward_headers]`
+
+### Forward Body
+
+Forward client request body through proxy to SSRF server.
+
+* `--forward-body`
+* `opts[:forward_body]`
 
 ### Forward Cookies
 
