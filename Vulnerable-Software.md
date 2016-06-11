@@ -48,14 +48,14 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 
 ```sh
 $ ssrf-proxy --guess-mime --guess-status --ask-password
-  --forward-cookies --body-to-uri --auth-to-uri
+  --forward-method --forward-headers --forward-body
   --rules urlencode
   --cookie "s=<COOKIE>"
   --url "http://glype.local/glype/browse.php?u=xxURLxx&f=norefer&b=4"
 ```
 
 * `--guess-status` can be used as the proxy returns the response.
-* `--auth-to-uri` can be used as the proxy supports authentication in URLs.
+* `--forward-method`, `--forward-headers` and `--forward-body` can be used as the proxy accepts and forwards the request method, headers and body. Note that this will also forward the `s` cookie to the destination host.
 * `--rules urlencode` should be used as the xxURLxx placeholder exists within the query string.
 * The proxy makes use of anti-hotlinking functionality. A cookie is required to access the proxy and must be provided like so: `--cookie "s=<COOKIE>"`
 * `--forward-cookies` can be used as the proxy has a cookie jar.
@@ -74,7 +74,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 
 ```sh
 $ ssrf-proxy --guess-mime --guess-status --ask-password
-  --body-to-uri --cookies-to-uri
+  --forward-method --forward-headers --forward-body
   --rules urlencode
   --unescape
   --match 'contents":"(.*)"}\z'
@@ -82,7 +82,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 ```
 
 * `--guess-status` can be used as the proxy returns the response.
-* `--auth-to-uri` can be used as the proxy supports authentication in URLs.
+* `--forward-method`, `--forward-headers` and `--forward-body` can be used as the proxy accepts and forwards the request method, headers and body.
 * `--rules urlencode` should be used as the xxURLxx placeholder exists within the query string.
 * `--match 'contents":"(.*)"}\z'` should be used to extract the response from the JSON output.
 * `--unescape` should be used as the output is escaped.
@@ -101,7 +101,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 
 ```sh
 $ ssrf-proxy --guess-mime --guess-status --ask-password
-  --body-to-uri --cookies-to-uri
+  --forward-method --forward-headers --forward-body
   --rules urlencode
   --unescape
   --match 'contents":"(.*)"}\z'
@@ -109,7 +109,7 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 ```
 
 * `--guess-status` can be used as the proxy returns the response.
-* `--auth-to-uri` can be used as the proxy supports authentication in URLs.
+* `--forward-method`, `--forward-headers` and `--forward-body` can be used as the proxy accepts and forwards the request method, headers and body.
 * `--rules urlencode` should be used as the xxURLxx placeholder exists within the query string.
 * `--match 'contents":"(.*)"}\z'` should be used to extract the response from the JSON output.
 * `--unescape` should be used as the output is escaped.
@@ -128,13 +128,13 @@ $ ssrf-proxy --guess-mime --guess-status --ask-password
 
 ```sh
 $ ssrf-proxy --guess-mime --guess-status --ask-password
-  --body-to-uri --cookies-to-uri
+  --forward-method --forward-headers --forward-body
   --match '\}\)\(\);</script>(.+)'
   --url "http://miniProxy.local/miniProxy/miniProxy.php/xxURLxx"
 ```
 
 * `--guess-status` can be used as the proxy returns the response.
-* `--auth-to-uri` can be used as the proxy supports authentication in URLs.
+* `--forward-method`, `--forward-headers` and `--forward-body` can be used as the proxy accepts and forwards the request method, headers and body.
 * `--match '\}\)\(\);</script>(.+)'` should be used to extract the response.
 
 ***
