@@ -26,7 +26,7 @@ For best results, ensure SSRF Proxy is configured with the following options, wh
 * [[Arachni|Supported-Tools#arachni]]
 * [[Nikto|Supported-Tools#nikto]]
 * [[WhatWeb|Supported-Tools#whatweb]]
-* [[Socker|Supported-Tools#shocker]]
+* [[Shocker|Supported-Tools#shocker]]
 
 
 #### curl
