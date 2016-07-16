@@ -4,6 +4,8 @@ SSRF related resources:
 
 * [SSRF bible. Cheatsheet - Google Docs](https://docs.google.com/document/d/1v1TkWZtrhzRLy0bYXBcdLUedXGb9njTNIJXa3u9akHM/edit) ([@ONsec-Lab](https://github.com/ONsec-Lab))
 
+* [SSRF Tips](http://blog.safebuff.com/2016/07/03/SSRF-Tips/) (xl7dev - 2016-07-03)
+
 * [Server Side Request Forgery (SSRF)](http://niiconsulting.com/checkmate/2015/04/server-side-request-forgery-ssrf/) (Checkmate - 2015)
 
 * [Vulnerable by Design: Understanding Server-Side Request Forgery](http://www.bishopfox.com/blog/2015/04/vulnerable-by-design-understanding-server-side-request-forgery/) (Mike Brooks - 2015)
