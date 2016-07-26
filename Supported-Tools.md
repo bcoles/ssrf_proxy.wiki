@@ -28,6 +28,7 @@ For best results, ensure SSRF Proxy is configured with the following options, wh
 * [[WhatWeb|Supported-Tools#whatweb]]
 * [[Shocker|Supported-Tools#shocker]]
 
+***
 
 #### curl
 
@@ -39,6 +40,7 @@ $ curl -isk -x http://127.0.0.1:8081/ http://127.0.0.1/ --proxytunnel
 
 Note the trailing `/` slash is required for old versions of cURL.
 
+***
 
 #### proxychains
 
@@ -62,6 +64,8 @@ Preface commands with `proxychains` :
 $ proxychains curl -isk http://127.0.0.1/
 ```
 
+***
+
 #### Web Browser
 
 Set the web browser proxy to SSRF Proxy as a HTTP proxy.
@@ -70,6 +74,7 @@ Note that rendering of assets within a browser (images, stylesheets, etc) will l
 
 Additionally, stripping unwanted headers such as `content-disposition` is often desirable - `--strip "content-disposition"`
 
+***
 
 #### wget
 
@@ -77,6 +82,8 @@ Additionally, stripping unwanted headers such as `content-disposition` is often 
 $ export http_proxy=http://127.0.0.1:8081/
 $ wget --mirror --no-check-certificate --convert-links --adjust-extension --page-requisites --no-parent http://127.0.0.1/bWAPP/ 
 ```
+
+***
 
 #### sqlmap
 
@@ -90,6 +97,7 @@ Using `--hex` and `--technique BT` (blind time-based) may provide better results
 
 Note that tweaking the `--timeout` option (default: 10 seconds) for SSRF Proxy may be necessary if a large number of timeouts are encountered.
 
+***
 
 #### nmap
 
@@ -103,8 +111,11 @@ Note that this will likely result in false negatives if the remote service does 
 
 nmap OS detection and UDP scanning does not work through HTTP proxies and will not work through SSRF Proxy.
 
+***
 
 #### Metasploit
+
+Select the module of choice and ensure the `proxies` option is set.
 
 ```sh
 > use auxiliary/scanner/http/title 
@@ -114,6 +125,8 @@ nmap OS detection and UDP scanning does not work through HTTP proxies and will n
 > run
 ```
 
+***
+
 #### Arachni
 
 ```sh
@@ -122,6 +135,7 @@ $ arachni --http-proxy 127.0.0.1:8081 "http://127.0.0.2/"
 
 Note that [Arachni](http://www.arachni-scanner.com/) cannot scan `127.0.0.1`; instead `127.0.0.2` is used.
 
+***
 
 #### nikto
 
@@ -139,8 +153,9 @@ Run nikto :
 $ nikto.pl -host 127.0.0.1 -useproxy
 ```
 
-Note that nikto may identify a large number of false positives if the SSRF server has PHP errors enabled.
+Note that nikto may identify a large number of false positives. For example, if the SSRF does not support `--guess-status`, a large amount of `200 OK` responses will be identified. Also, if the SSRF server has PHP errors enabled, nikto will report a large number of pages containing PHP errors.
 
+***
 
 #### WhatWeb
 
@@ -149,6 +164,8 @@ Note that nikto may identify a large number of false positives if the SSRF serve
 ```sh
 $ whatweb --proxy 127.0.0.1:8081 http://127.0.0.1/
 ```
+
+***
 
 #### Shocker
 
