@@ -22,7 +22,6 @@
   * [[Guess Status|Configuration#guess status]]
   * [[Guess Content Type|Configuration#guess content type]]
   * [[Timeout OK|Configuration#timeout ok]]
-  * [[Ask Password|Configuration#ask password]]
 * [[Client Request Modification|Configuration#client request modification]]
   * [[Forward Method|Configuration#forward method]]
   * [[Forward Headers|Configuration#forward headers]]
@@ -187,15 +186,6 @@ Replaces timeout HTTP status code 504 with 200.
 
 * `--timeout-ok`
 * `opts[:timeout_ok]`
-
-### Ask Password
-
-Prompt for password on authentication failure.
-Adds a 'WWW-Authenticate' HTTP header to the
-response if the response code is 401.
-
-* `--ask-password`
-* `opts[:ask_password]`
 
 
 ***
