@@ -96,9 +96,6 @@ Options:
        --guess-mime       Replaces response content-type header with the
                           appropriate mime type (determined by the file
                           extension of the requested resource.)
-       --ask-password     Prompt for password on authentication failure.
-                          Adds a 'WWW-Authenticate' HTTP header to the
-                          response if the response code is 401.
 
   Client request modification:
        --forward-cookies  Forward client HTTP cookies through proxy to
