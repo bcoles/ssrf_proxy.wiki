@@ -236,14 +236,14 @@ Feed Proxy is a PHP based proxy for retrieving remote RSS feeds. It comes bundle
 
 **Example SSRF**
 
-`http://feedproxy.local/extjs/examples/feed-viewer/feed-proxy.php?feed=xxURLxx`
+`http://feedproxy.local/extjs/examples/feed-viewer/feed-proxy.php?feed=http://example.com/`
 
 **Usage**
 
 ```sh
 $ ssrf-proxy --guess-mime --guess-status
   --body-to-uri --cookies-to-uri --auth-to-uri
-  --url 'http://feedproxy.local.local/extjs/examples/feed-viewer/feed-proxy.php?feed=http://example.com/'
+  --url 'http://feedproxy.local.local/extjs/examples/feed-viewer/feed-proxy.php?feed=xxURLxx'
 ```
 
 * `--guess-status` can be used as the proxy returns the response.
