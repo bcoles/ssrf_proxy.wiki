@@ -22,7 +22,7 @@ For best results, ensure SSRF Proxy is configured with the following options, wh
 * [[wget|Supported-Tools#wget]]
 * [[sqlmap|Supported-Tools#sqlmap]]
 * [[nmap|Supported-Tools#nmap]]
-* [[dirb|Supported-Tooles#dirb]]
+* [[dirb|Supported-Tools#dirb]]
 * [[Metasploit|Supported-Tools#metasploit]]
 * [[Arachni|Supported-Tools#arachni]]
 * [[Nikto|Supported-Tools#nikto]]
