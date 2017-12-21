@@ -22,6 +22,7 @@ For best results, ensure SSRF Proxy is configured with the following options, wh
 * [[wget|Supported-Tools#wget]]
 * [[sqlmap|Supported-Tools#sqlmap]]
 * [[nmap|Supported-Tools#nmap]]
+* [[dirb|Supported-Tooles#dirb]]
 * [[Metasploit|Supported-Tools#metasploit]]
 * [[Arachni|Supported-Tools#arachni]]
 * [[Nikto|Supported-Tools#nikto]]
@@ -120,6 +121,16 @@ For some SSRF vulnerabilities, false negatives are likely if the remote service 
 Note that your mileage may vary attempting to port scan through a SSRF, depending on the SSRF and your configuration options.
 
 nmap OS detection and UDP scanning does not work through HTTP proxies and will not work through SSRF Proxy.
+
+***
+
+#### dirb
+
+SSRF Proxy supports content discovery tools such as dirb in combination with [[proxychains|Supported-Tools#proxychains]].
+
+```
+proxychains dirb http://127.0.0.1/ -w /usr/share/dirbuster/wordlists/directory-list-1.0.txt 
+```
 
 ***
 
