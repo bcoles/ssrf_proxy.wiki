@@ -70,7 +70,7 @@ $ proxychains curl -isk http://127.0.0.1/
 
 Set the web browser proxy to SSRF Proxy as a HTTP proxy.
 
-Note that rendering of assets within a browser (images, stylesheets, etc) will likely fail unless the server returns the response headers from the destination server, or the `--guess-mime` option is supplied. Additionally, an accurate regex must be supplied to the `--match` option, else the asset will be corrupted.
+Note that rendering of application assets within a browser (such as images, stylesheets, JavaScript, etc) will likely fail unless the server returns the response headers from the destination server, or the `sniff-mime` or `--guess-mime` options are supplied. Additionally, an accurate regex must be supplied to the `--match` option, else the asset will be corrupted.
 
 Additionally, stripping unwanted headers such as `content-disposition` is often desirable - `--strip "content-disposition"`
 
@@ -90,24 +90,34 @@ $ wget --mirror --no-check-certificate --convert-links --adjust-extension --page
 [sqlmap](http://sqlmap.org/) can be used to exploit SQL injection vulnerabilities through SSRF Proxy.
 
 ```sh
-$ sqlmap -u "http://sqli.example/query.php?query=test" --proxy "http://127.0.0.1:8081" --dbms mysql -p query --technique BT --banner 
+$ sqlmap -u "http://sqli.example/?query=test" --proxy "http://127.0.0.1:8081" --dbms mysql -p query --banner 
 ```
 
-Using `--hex` and `--technique BT` (blind time-based) may provide better results.
+In some instances, using `--hex` and `--technique BT` (blind time-based) may provide better results.
 
-Note that tweaking the `--timeout` option (default: 10 seconds) for SSRF Proxy may be necessary if a large number of timeouts are encountered.
+Note that tweaking the `--timeout` option (default: 10 seconds) for SSRF Proxy may be necessary if a large number of timeouts are encountered during time-based scanning.
 
 ***
 
 #### nmap
 
-You may be able to perform TCP port scanning with [nmap](https://nmap.org/) using the TCP `connect()` scan technique (`-sT`) in combination with [[proxychains|Supported-Tools#proxychains]].
+Some servers vulnerable to SSRF may allow TCP port scanning with [nmap](https://nmap.org/) using the TCP `connect()` scan technique (`-sT`) in combination with [[proxychains|Supported-Tools#proxychains]].
 
 ```sh
-$ proxychains nmap -sT -p <PORTS> 127.0.0.1
+$ proxychains nmap -sT -PO -p <PORTS> 127.0.0.1
 ```
 
-Note that this will likely result in false negatives if the remote service does not hang-up immediately, resulting in a timeout. MySQL, for example, is unlikely to close the connection after receiving invalid input. Check the SSRF Proxy output for `Timeout` errors to verify.
+The `--fail-no-content` option can be useful for port scanning through the proxy. This option returns a 502 HTTP status code if the response body is empty. When used in combination with an accurate `--match`, this option allows accurate port scanning through some SSRF servers.
+
+nmap's version detection using probes is not supported, however the HTTP scripts are supported to some extent. Again, this depends on the vulnerable SSRF functionality.
+
+```sh
+$ proxychains nmap -sT -PO -p 80,443,8080 127.0.0.1 -sC
+```
+
+For some SSRF vulnerabilities, false negatives are likely if the remote service does not hang-up immediately upon receiving invalid input, resulting in a timeout. Check the SSRF Proxy output for `Timeout` errors to verify. In these instances, the `--timeout-ok` option may be useful.
+
+Note that your mileage may vary attempting to port scan through a SSRF, depending on the SSRF and your configuration options.
 
 nmap OS detection and UDP scanning does not work through HTTP proxies and will not work through SSRF Proxy.
 
@@ -121,7 +131,7 @@ Select the module of choice and ensure the `proxies` option is set.
 > use auxiliary/scanner/http/title 
 > set proxies http:127.0.0.1:8081 
 > set rhosts 127.0.0.1
-> set targeturi /phpmyadmin 
+> set targeturi /server-status
 > run
 ```
 
