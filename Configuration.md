@@ -1,250 +1,217 @@
-## Options
-
-* [[Server Options|Configuration#server options]]
-  * [[Port|Configuration#port]]
-  * [[Interface|Configuration#interface]]
-* [[Connection Options|Configuration#connection options]]
-  * [[Proxy|Configuration#proxy]]
-  * [[Insecure|Configuration#insecure]]
-  * [[Timeout|Configuration#connection timeout]]
-* [[SSRF Request Options|Configuration#ssrf request options]]
-  * [[URL|Configuration#url]]
-  * [[Method|Configuration#method]]
-  * [[Post Data|Configuration#post data]]
-  * [[Cookie|Configuration#cookie]]
-  * [[User-Agent|Configuration#user agent]]
-  * [[Rules|Configuration#rules]]
-* [[HTTP Response Modification|Configuration#http response modification]]
-  * [[Match|Configuration#match]]
-  * [[Strip Headers|Configuration#strip headers]]
-  * [[Decode HTML|Configuration#decode html]]
-  * [[Unescape|Configuration#unescape]]
-  * [[Guess Status|Configuration#guess status]]
-  * [[Guess Content Type|Configuration#guess content type]]
-  * [[Timeout OK|Configuration#timeout ok]]
-* [[Client Request Modification|Configuration#client request modification]]
-  * [[Forward Method|Configuration#forward method]]
-  * [[Forward Headers|Configuration#forward headers]]
-  * [[Forward Body|Configuration#forward body]]
-  * [[Forward Cookies|Configuration#forward cookies]]
-  * [[Cookies to URI|Configuration#cookies to uri]]
-  * [[Request body to URI|Configuration#request body to uri]]
-  * [[Authentication to URI|Configuration#authentication to uri]]
-  * [[IP Encoding|Configuration#ip encoding]]
-
----
-
-## Server Options
-
-The server options options apply to the `./bin/ssrf-proxy` proxy server tool and are not supported by the `SSRFProxy::HTTP` Ruby library.
-
-
-### Port
-
-Listen port (Default: 8081).
-
-* `-p, --port=PORT`
-
-### Interface
-
-Listen interface (Default: 127.0.0.1)
-
-* `--interface=IP`
-
----
-
-## Connection Options
-
-### Proxy
-
-Upstream HTTP proxy. Supported proxies: http, https, socks.
-
-* `--proxy=PROXY`
-* `opts[:proxy]`
-
-### Insecure
-
-Skip server SSL certificate validation.
-
-* `--insecure`
-* `opts[:insecure]`
-
-### Connection Timeout
-
-Connection timeout in seconds (Default: 10)
-
-* `--timeout=SECONDS`
-* `opts[:timeout]`
-
-***
-
-
-## SSRF Request Options
-
-### URL
-
-SSRF URL with 'xxURLxx' placeholder
-
-* `-u, --url=URL`
-
-### Method
-
-HTTP method (GET/POST/HEAD) (Default: GET)
-
-* `--method=METHOD`
-* `opts[:method]`
-
-### POST Data
-
-HTTP post data
-
-* `--post-data=DATA`
-* `opts[:post_data]`
-
-### Cookie
-
-HTTP cookies (separated by ';')
-
-* `--cookie=COOKIE`
-* `opts[:cookie]`
-
-### User-Agent
-
-HTTP user-agent (Default: Mozilla/5.0)
-
-* `--user-agent=AGENT`
-* `opts[:user_agent]`
-
-
-### Rules
-
-Rules for parsing client request for `xxURLxx`. (separated by ',') (Default: none)
-
-* `--rules=RULES`
-* `opts[:rules]`
-
-Rules are executed in the order in which they are supplied.
-
-***
-
-
-## HTTP Response Modification
-
-### Match
-
-Regex to match response body content.
-(Default: \A(.+)\z)
-
-* `--match=REGEX`
-* `opts[:match]`
-
-### Strip Headers
-
-Headers to remove from the response.
-(separated by ',') (Default: none)
-
-* `--strip=HEADERS`
-* `opts[:strip]`
-
-### Decode HTML
-
-Decodes HTML entities in response body.
-
-* `--decode-html`
-* `opts[:decode_html]`
-
-### Unescape
-
-Unescape special characters in response body.
-
-* `--unescape`
-* `opts[:unescape]`
-
-### Guess Status
-
-Checks for common strings in the response
-(such as common page titles and application
-error messages) to infer the appropriate
-HTTP response status code and message.
-
-* `--guess-status`
-* `opts[:guess_status]`
-
-
-### Guess Content Type
-
-Replaces response content-type header with the
-appropriate mime type (determined by the file
-extension of the requested resource.)
-
-* `--guess-mime`
-* `opts[:guess_mime]`
-
-### Timeout OK
-
-Replaces timeout HTTP status code 504 with 200.
-
-* `--timeout-ok`
-* `opts[:timeout_ok]`
-
-
-***
+**SSRF Proxy** configuration options fall within several main categories:
+
+1. [[Server|Configuration#Server]]
+1. [[SSRF Connection|Configuration#SSRF connection]]
+1. [[SSRF Request|Configuration#SSRF request]]
+1. [[Client Request Modification|Configuration#Client request modification]]
+1. [[HTTP Response Modification|Configuration#HTTP response modification]]
+
+## Server
+
+The proxy server accepts `--interface` and `--port` options.
+
+```
+  Server options:
+   -p, --port=PORT        Listen port (Default: 8081)
+       --interface=IP     Listen interface (Default: 127.0.0.1)
+```
+
+## SSRF Connection
+
+These options specify settings used to connect to the host vulnerable to SSRF.
+
+```
+       --ssl              Connect using SSL/TLS.
+       --proxy=PROXY      Use a proxy to connect to the server.
+                          (Supported proxies: http, https, socks)
+       --insecure         Skip server SSL certificate validation.
+       --timeout=SECONDS  Connection timeout in seconds (Default: 10)
+```
+
+## SSRF Request
+
+The SSRF request options specify the details required to both craft a valid HTTP request to the vulnerable server and craft a valid SSRF request to a user-supplied destination URL.
+
+The destination URL is signified by the placeholder (`xxURLxx` by default) which must be present somewhere in the URL, headers or body. All instances of the placeholder will be overwritten by the client request before the SSRF request is sent to the vulnerable server.
+
+```
+   -u, --url=URL          Target URL vulnerable to SSRF.
+   -f, --file=FILE        Load HTTP request from a file.
+       --placeholder=STR  Placeholder indicating SSRF insertion point.
+                          (Default: xxURLxx)
+       --method=METHOD    HTTP method (GET/HEAD/DELETE/POST/PUT/OPTIONS)
+                          (Default: GET)
+       --post-data=DATA   HTTP post data
+       --cookie=COOKIE    HTTP cookies (separated by ';')
+       --user=USER[:PASS] HTTP basic authentication credentials.
+       --user-agent=AGENT HTTP user-agent (Default: none)
+       --rules=RULES      Rules for parsing client request
+                          (separated by ',') (Default: none)
+       --no-urlencode     Do not URL encode client request
+```
+
+Of particular note is the `rules` option. This option allows specifying a series of rules to be applied to the client request, before the placeholder is overwritten, to ensure the request to the vulnerable server is compatible with the SSRF vulnerability. Rules are executed in the order in which they're provided.
+
+For example, consider a SSRF vulnerability where the destination URL is first base64 decoded before the server requests the URL. In this instance, the `--rules base64` argument would be provided, to ensure the client request was base64 encoded before replacing the URL placeholder, thus ensuring the request is well formed.
+
+The following rules are available:
+
+```ruby
+        when 'noproto'
+          str = str.gsub(%r{^https?://}, '')
+        when 'nossl', 'http'
+          str = str.gsub(%r{^https://}, 'http://')
+        when 'ssl', 'https'
+          str = str.gsub(%r{^http://}, 'https://')
+        when 'base32'
+          str = Base32.encode(str).to_s
+        when 'base64'
+          str = Base64.encode64(str).delete("\n")
+        when 'md4'
+          str = OpenSSL::Digest::MD4.hexdigest(str)
+        when 'md5'
+          md5 = Digest::MD5.new
+          md5.update str
+          str = md5.hexdigest
+        when 'sha1'
+          str = Digest::SHA1.hexdigest(str)
+        when 'reverse'
+          str = str.reverse
+        when 'upcase'
+          str = str.upcase
+        when 'downcase'
+          str = str.downcase
+        when 'rot13'
+          str = str.tr('A-Za-z', 'N-ZA-Mn-za-m')
+        when 'urlencode'
+          str = CGI.escape(str).gsub(/\+/, '%20')
+        when 'urldecode'
+          str = CGI.unescape(str)
+        when 'append-hash'
+          str = "#{str}##{rand(36**6).to_s(36)}"
+        when 'append-method-get'
+          separator = str.include?('?') ? '&' : '?'
+          str = "#{str}#{separator}method=get&_method=get"
+```
 
 
 ## Client Request Modification
 
-### Forward Method
+Request modification options can be used to format
+the client HTTP request appropriately for the SSRF vector and
+the destination web server accessed via the SSRF.
 
-Forward client request method through proxy to SSRF server.
+```
+       --forward-method   Forward client request method.
+       --forward-headers  Forward all client request headers.
+       --forward-body     Forward client request body.
+       --forward-cookies  Forward client request cookies.
+       --cookies-to-uri   Add client request cookies to URI query string.
+       --body-to-uri      Add client request body to URI query string.
+       --auth-to-uri      Use client request basic authentication
+                          credentials in request URI.
+       --ip-encoding=MODE Encode client request host IP address.
+                          (Modes: int, ipv6, oct, hex, dotted_hex)
+       --cache-buster     Append a random value to the client request
+                          query string.
+```
 
-* `--forward-method`
-* `opts[:forward_method]`
+Several request modification options allow converting
+portions of the client request such as cookies and the
+request body to query string parameters:
 
-### Forward Headers
+- `--body-to-uri`
+- `--auth-to-uri`
+- `--cookies-to-uri`
 
-Forward all client request headers through proxy to SSRF server.
+This is useful in instances where the destination server accepts
+values supplied in GET or POST parameters interchangeably, or the
+destination application server supports cookies in the URL -
+most notably `JSESSIONID` and `PHPSESSID`.
 
-* `--forward-headers`
-* `opts[:forward_headers]`
+Similarly, basic authentication credentials can be forwarded
+to the destination server by leveraging the `--auth-to-uri` option
+which moves the decoded credentials supplied in the Authorization
+header of client requests to the authentication portion of the
+destination URL, for example: `http://user:pass@example.local`
 
-### Forward Body
+In instances where the SSRF vector allows forwarding client request
+headers - typical of web based proxies intended for web browsers,
+and curl.php style SSRF-by-design - various portions of the client
+request, such as HTTP headers, cookies and the request body, can be
+forwarded using the appropriate option:
 
-Forward client request body through proxy to SSRF server.
+- `--forward-method`
+- `--forward-headers`
+- `--forward-cookie`
+- `--forward-body`
 
-* `--forward-body`
-* `opts[:forward_body]`
 
-### Forward Cookies
+## HTTP Response Modification
 
-Forward client HTTP cookies through proxy to SSRF server.
+Response modification options can be used to infer information
+about the response from the destination server and format
+the response such that the vulnerable intermediary server
+is mostly transparent to the client initiating the HTTP request.
 
-* `--forward-cookies`
-* `opts[:forward_cookies]`
 
-### Cookies to URI
+```
+       --match=REGEX      Regex to match response body content.
+                          (Default: \A(.*)\z)
+       --strip=HEADERS    Headers to remove from the response.
+                          (separated by ',') (Default: none)
+       --decode-html      Decode HTML entities in response body.
+       --unescape         Unescape special characters in response body.
+       --guess-status     Replaces response status code and message
+                          headers (determined by common strings in the
+                          response body, such as 404 Not Found.)
+       --guess-mime       Replaces response content-type header with the
+                          appropriate mime type (determined by the file
+                          extension of the requested resource.)
+       --sniff-mime       Replaces response content-type header with the
+                          appropriate mime type (determined by magic bytes
+                          in the response body.)
+       --timeout-ok       Replaces timeout HTTP status code 504 with 200.
+       --detect-headers   Replaces response headers if response headers
+                          are identified in the response body.
+       --fail-no-content  Return HTTP status 502 if the response body
+                          is empty.
+       --cors             Adds a 'Access-Control-Allow-Origin: *' header.
+```
 
-Add client request cookies to URI query.
+Of most importance is the `--match` option, which expects
+a regular expression formatted as a string, to extract the relevant
+HTTP response to the client request out of the response from
+the vulnerable server. Specifying an accurate regex is
+especially important should SSRF Proxy be used by web browsers,
+as unwanted junk in the response is likely to corrupt binary
+data such as images and other application assets such as
+JavaScript and CSS files.
 
-* `--cookies-to-uri`
-* `opts[:cookies_to_uri]`
+The `--guess-status` option attempts to infer the appropriate HTTP
+status code and reason message by scanning the HTTP response for
+known strings and updating the response code and message
+appropriately.
 
-### Request body to URI
+The `--detect-headers` option can be useful should the target SSRF
+server be particularly chatty. In instances where the SSRF server
+discloses both the response headers and the response body, this option
+can be used to identify the HTTP headers in the response and merge
+these headers with the response headers sent to the client.
 
-Add client request body to URI query.
+Several response modification options are also provided for
+convenience purposes, such as adding wildcarded CORS headers,
+performing content-sniffing to automatically apply the appropriate
+`Content-Type` header, or guessing the `Content-Type` from the file
+extension in the request URL.
 
-* `--body-to-uri`
-* `opts[:body_to_uri]`
+- `--cors`
+- `--guess-mime`
+- `--sniff-mime`
 
-### Authentication to URI
+The `--fail-no-content` option is generally reserved for port scanning
+through the proxy.
 
-Move HTTP basic authentication credentials to URI. (Example: http://[user:pass]@host/)
-
-* `--auth-to-uri`
-* `opts[:auth_to_uri]`
-
-### IP Encoding
-
-Encode client request host IP address. (Modes: int, ipv6, oct, hex, dotted_hex)
-
-* `--ip-encoding`
-* `opts[:ip_encoding]`
+This option returns a 502 HTTP status code if the response body is empty.
+When used in combination with an accurate `--match`, this option allows
+accurate port scanning through some SSRF servers.
