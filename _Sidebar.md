@@ -5,6 +5,7 @@
   * [[Configuration Examples|Configuration Examples]]
   * [[Supported Tools|Supported Tools]]
   * [[Vulnerable Software|Vulnerable Software]]
+  * [[Test Servers|Test Servers]]
 * [[Tests|Tests]]
-* [[Resources|Resources]]
 * [[FAQ|FAQ]]
+* [[Resources|Resources]]
