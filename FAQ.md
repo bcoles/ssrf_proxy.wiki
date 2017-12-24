@@ -1,8 +1,8 @@
 Frequently asked questions:
 
-* Is SSRF via XXE supported?
-* Is request smuggling supported?
-* Are unsafe redirects supported?
+* Is SSRF using XXE supported?
+* Is SSRF using request smuggling / CRLF injection supported?
+* Is SSRF using unsafe redirects supported?
 * Are persistent HTTP connections supported?
 * Is HTTP CONNECT tunneling supported?
 * Is proxychains supported?
@@ -15,19 +15,19 @@ Frequently asked questions:
 
 ---
 
-**Is SSRF via XXE supported?**
+**Is SSRF using XXE supported?**
 
 Yes, check out the [[XXE|Configuration Examples#xxe]] example on the [[Configuration Examples|Configuration Examples]] page.
 
 ---
 
-**Is request smuggling supported?**
+**Is SSRF using request smuggling / CRLF injection supported?**
 
-No, request smuggling / HTTP request splitting is not supported.
+No, request smuggling / HTTP request splitting / CRLF injection is not supported.
 
 ---
 
-**Are unsafe HTTP redirects supported?**
+**Is SSRF using unsafe HTTP redirects supported?**
 
 No, exploitation of SSRF via unsafe HTTP redirects is not supported.
 
@@ -97,6 +97,6 @@ Yes. HTTP, HTTPS and SOCKS [[proxies|Configuration#proxy]] are supported.
 
 **Is it possible to chain multiple SSRF together?**
 
-Yes, SSRF Proxy can be specified as an upstream HTTP proxy to another instance of SSRF Proxy with [[--proxy|Configuration#proxy]] from the command line.
+Yes, SSRF Proxy can be specified as an upstream HTTP proxy to another instance of SSRF Proxy with `--proxy` from the command line.
 
-Using Ruby, this could be achieved by making use of `SSRFProxy::Server` with `opts[:proxy]`. It is not possible to use a `SSRFProxy::HTTP` object as a proxy in a call to `Net::HTTP.new`.
+Using the Ruby library, this could be achieved by making use of `SSRFProxy::HTTP` with the `proxy` option. It is not possible to use a `SSRFProxy::HTTP` object directly as a proxy in `Net::HTTP::Proxy`.
